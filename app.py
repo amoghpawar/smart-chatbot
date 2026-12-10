@@ -81,7 +81,8 @@ def chat_with_ai(user_input):
                 user_input += f"\n\n[Website Data: {site_data}]"
 
     elif any(keyword in user_input.lower() for keyword in
-             ["latest", "today", "now", "current price", "news"]):
+         ["latest", "today", "now", "current price", "news",
+          "announcement", "announcements", "release", "releases"]):
         search_results = search_web(user_input)
         user_input += f"\n\n[Search Results: {search_results}]"
 
