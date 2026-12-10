@@ -33,11 +33,12 @@ def fetch_website_info(url):
 
 # Search the web
 
+
 def search_web(query):
     try:
         results = []
         with DDGS() as ddgs:
-           for r in ddgs.text(
+            for r in ddgs.text(
                 query,
                 max_results=5,
                 backend="auto"
@@ -56,6 +57,7 @@ def search_web(query):
 
     except Exception as e:
         return f"Search error: {e}"
+
 
 
 
