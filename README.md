@@ -1,22 +1,22 @@
 # 🤖 Smart Chatbot – Groq AI + Live Search + Website Reader
 
-An AI-powered chatbot built using Python, Groq API, and Gradio that can answer questions, search the web for recent information, and read and summarize website content.
+An AI-powered chatbot built using Python, Groq API, and Gradio. It supports conversational interactions, web search for recent information, and website content extraction and summarization.
 
 ## 📌 Overview
 
-The Smart Chatbot combines a language model with web search and website content extraction to provide a more informative conversational experience.
+The Smart Chatbot combines a language model with web search and website content extraction to provide an interactive conversational experience.
 
-Users can interact with the chatbot through a simple web interface, ask general questions, request recent information, or provide a website URL to retrieve and summarize its content.
+Users can ask general questions, search for recent information, or provide website URLs to retrieve and summarize readable webpage content.
 
 ## ✨ Features
 
-- **AI-Powered Conversations:** Generates responses to user questions using a Groq-hosted language model.
-- **Live Web Search:** Retrieves web search results for queries containing keywords such as latest, today, news, and current price.
-- **Website Reader:** Extracts readable text from user-provided website URLs using BeautifulSoup.
-- **Website Summarization:** Processes extracted website content and generates AI-powered summaries.
-- **Conversation History:** Maintains conversation context during the chatbot session.
-- **Interactive Interface:** Provides an easy-to-use chatbot interface built with Gradio.
-- **Secure API Integration:** Retrieves the Groq API key through Google Colab Secrets.
+- **AI-Powered Conversations:** Generates responses using a Groq-hosted language model.
+- **Live Web Search:** Retrieves web search results for queries containing supported keywords such as latest, today, news, and current price.
+- **Website Reader:** Fetches webpage content using Requests and extracts readable text using BeautifulSoup.
+- **Website Summarization:** Uses AI to summarize extracted website content.
+- **Conversation History:** Maintains conversational context during the application session.
+- **Interactive Interface:** Provides a simple chatbot interface using Gradio.
+- **Secure API Integration:** Uses environment variables to protect the Groq API key.
 
 ## 🛠️ Technology Stack
 
@@ -24,21 +24,21 @@ Users can interact with the chatbot through a simple web interface, ask general 
 |---|---|
 | Python | Core programming language |
 | Groq API | AI model integration |
-| GPT-OSS-20B | Language model used for generating responses |
+| GPT-OSS-20B | Language model |
 | Gradio | Interactive chatbot interface |
-| Requests | Fetching website content |
+| Requests | Fetching webpage content |
 | BeautifulSoup | HTML parsing and text extraction |
 | DDGS | Web search functionality |
-| Google Colab | Development and execution environment |
+| Google Colab | Notebook-based development |
 
 ## ⚙️ How It Works
 
 1. The user enters a question, search query, or website URL.
-2. The chatbot checks the input to identify the type of request.
-3. If a website URL is provided, Requests fetches the webpage and BeautifulSoup extracts its readable text.
-4. If the query contains supported recent-information keywords, DDGS retrieves web search results.
-5. The extracted website content or search results are added to the user's message.
-6. The Groq API sends the conversation to the GPT-OSS-20B model.
+2. The chatbot identifies the type of input.
+3. For website URLs, Requests fetches webpage content and BeautifulSoup extracts readable text.
+4. For queries containing supported search keywords, DDGS retrieves web search results.
+5. The retrieved content is added to the conversation.
+6. The Groq API processes the conversation using GPT-OSS-20B.
 7. The generated response is displayed through the Gradio interface.
 
 ## 📂 Project Structure
@@ -46,8 +46,9 @@ Users can interact with the chatbot through a simple web interface, ask general 
 ```text
 smart-chatbot/
 │
-├── smart_chatbot.ipynb    # Main chatbot implementation
-├── requirements.txt       # Required Python libraries
+├── app.py                 # Main application for Render deployment
+├── smart_chatbot.ipynb    # Notebook-based implementation
+├── requirements.txt       # Project dependencies
 ├── README.md              # Project documentation
 └── .gitignore             # Files excluded from Git tracking
 ```
@@ -74,32 +75,44 @@ pip install -r requirements.txt
 
 ### 4. Configure the Groq API Key
 
-- Generate an API key from the Groq Console.
-- Open your Google Colab notebook.
-- Navigate to Secrets.
-- Add a secret named `SMARTCHATBOT`.
-- Paste your Groq API key as its value.
-- Enable notebook access.
+Generate an API key from the Groq Console.
 
-The notebook retrieves the key securely:
+For local execution, configure an environment variable:
 
-```python
-from google.colab import userdata
-from groq import Groq
-
-client = Groq(
-    api_key=userdata.get("SMARTCHATBOT")
-)
+```text
+GROQ_API_KEY=your_groq_api_key
 ```
 
-**Important:** Never upload your actual API key to GitHub.
+For Google Colab, store the key in Colab Secrets and retrieve it securely.
 
-### 5. Run the Project
+For Render deployment:
 
-- Open `smart_chatbot.ipynb` in Google Colab.
-- Execute the notebook cells in order.
-- Launch the Gradio interface.
-- Start interacting with the chatbot.
+1. Open your Render dashboard.
+2. Select the Smart Chatbot service.
+3. Navigate to Environment Variables.
+4. Add `GROQ_API_KEY` as the key and your API key as its value.
+
+**Important:** Never upload your actual API key to GitHub or share it publicly.
+
+### 5. Run the Application
+
+For the deployed application, visit the live link below.
+
+For local execution:
+
+```bash
+python app.py
+```
+
+For notebook execution, open `smart_chatbot.ipynb` in Google Colab and execute the cells in order.
+
+## 🌐 Live Demo
+
+**Try the deployed application:**
+
+https://smart-chatbot-trpa.onrender.com
+
+*Note: The free hosting service may take some time to start after a period of inactivity.*
 
 ## 💬 Example Use Cases
 
@@ -118,7 +131,7 @@ Summarize https://www.python.org
 **Live Web Search**
 
 ```text
-What are the latest AI news today?
+What are the latest AI developments today?
 ```
 
 ## 🔮 Future Enhancements
@@ -126,14 +139,14 @@ What are the latest AI news today?
 - Improve search result relevance and source presentation.
 - Add PDF and document reading capabilities.
 - Implement improved conversation memory.
-- Add support for more types of user queries.
-- Deploy the application on a permanent hosting platform.
+- Support more types of user queries.
+- Enhance source verification and response accuracy.
 
 ## 👨‍💻 Author
 
 **Amogh Pawar**
 
-GitHub: [@amoghpawar](https://github.com/amoghpawar)
+GitHub: https://github.com/amoghpawar
 
 ---
 
