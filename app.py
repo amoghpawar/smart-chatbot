@@ -56,7 +56,7 @@ def chat_with_ai(user_input):
     if not chat_history:
         chat_history.append({
             "role": "system",
-            "content": "You are a smart, friendly assistant with access to live search and website reading."
+            "content": "You are a helpful assistant. Do not call or request any tools, browser searches, or external functions. Use only the information provided in the conversation. If search results are provided, summarize them clearly. If no search results are available, tell the user."
         })
 
     if "http" in user_input:
