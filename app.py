@@ -37,7 +37,11 @@ def search_web(query):
     try:
         results = []
         with DDGS() as ddgs:
-            for r in ddgs.text(query, max_results=5):
+           for r in ddgs.text(
+                query,
+                max_results=5,
+                backend="auto"
+            ):
                 title = r.get("title", "No title")
                 url = r.get("href", "")
                 snippet = r.get("body", "No description available.")
