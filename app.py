@@ -1,0 +1,116 @@
+
+import os
+import gradio as gr
+import requests
+from bs4 import BeautifulSoup
+from groq import Groq
+from ddgs import DDGS
+
+# Connect to Groq using Render environment variable
+api_key = os.getenv("GROQ_API_KEY")
+
+if not api_key:
+    raise ValueError("GROQ_API_KEY environment variable is missing.")
+
+client = Groq(api_key=api_key)
+
+chat_history = []
+
+# Read website content
+def fetch_website_info(url):
+    try:
+        response = requests.get(url, timeout=10)
+        response.raise_for_status()
+
+        soup = BeautifulSoup(response.text, "html.parser")
+        text = soup.get_text(separator=" ", strip=True)
+
+        return text[:5000]
+
+    except Exception as e:
+        return f"Could not fetch website info: {e}"
+
+
+# Search the web
+def search_web(query):
+    try:
+        results = []
+
+        with DDGS() as ddgs:
+            for r in ddgs.text(query, max_results=2):
+                results.append(f"{r['title']}: {r['href']}")
+
+        return "\n".join(results) if results else "No live results found."
+
+    except Exception as e:
+        return f"Search error: {e}"
+
+
+# Main chatbot function
+def chat_with_ai(user_input):
+    global chat_history
+
+    if not user_input.strip():
+        return "Please type something!"
+
+    if not chat_history:
+        chat_history.append({
+            "role": "system",
+            "content": "You are a smart, friendly assistant with access to live search and website reading."
+        })
+
+    if "http" in user_input:
+        for word in user_input.split():
+            if word.startswith("http"):
+                site_data = fetch_website_info(word)
+                user_input += f"\n\n[Website Data: {site_data}]"
+
+    elif any(keyword in user_input.lower() for keyword in
+             ["latest", "today", "now", "current price", "news"]):
+        search_results = search_web(user_input)
+        user_input += f"\n\n[Search Results: {search_results}]"
+
+    chat_history.append({
+        "role": "user",
+        "content": user_input
+    })
+
+    try:
+        resp = client.chat.completions.create(
+            model="openai/gpt-oss-20b",
+            messages=chat_history,
+            max_tokens=500,
+            temperature=0.7
+        )
+
+        assistant_msg = resp.choices[0].message.content
+
+    except Exception as e:
+        return f"Error: {e}"
+
+    chat_history.append({
+        "role": "assistant",
+        "content": assistant_msg
+    })
+
+    return assistant_msg
+
+
+# Gradio interface
+demo = gr.Interface(
+    fn=chat_with_ai,
+    inputs=gr.Textbox(
+        lines=2,
+        placeholder="Ask anything or paste a website URL",
+        label="Your Prompt"
+    ),
+    outputs=gr.Markdown(),
+    title="Smart Chatbot (Groq AI + Live Search + Website Reader)",
+    description="Chat with an AI assistant that can search the web and read websites."
+)
+
+# Start application on Render
+demo.launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 10000))
+)
